@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonymous Feedback | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#111411;border-bottom:1px solid #393323}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+main{max-width:1150px;margin:auto;padding:35px 5%}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-size:38px;font-weight:normal;margin:12px 0}
+.subtitle{font-size:13px;color:#999;line-height:1.8}
+.panel{margin-top:27px;padding:25px;background:#141711;border:1px solid #393323;border-radius:13px}
+.panel h2{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin:0 0 20px}
+.notice{padding:17px;background:#10130f;border-left:3px solid #d7bd7b;border-radius:7px;color:#c6c5bd;font-size:12px;line-height:1.8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;color:#c4ad76;font-size:11px;margin-bottom:8px}
+input,select,textarea{width:100%;background:#10130f;color:#eee;border:1px solid #51462d;padding:13px;border-radius:7px;outline:none;font-family:Arial}
+textarea{min-height:130px;resize:vertical}
+.full{grid-column:1/-1}
+button{padding:12px 20px;border:0;border-radius:7px;background:#d7bd7b;color:#111;font-weight:bold;cursor:pointer}
+button:hover{background:#ead39a}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid #302f27;font-size:12px}
+th{color:#d7bd7b;font-size:10px;letter-spacing:1px}
+td{color:#ccc}
+.empty{text-align:center;padding:30px;color:#999}
+.status{color:#e2c77f}
+.note{font-size:12px;color:#999;line-height:1.8}
+.back{display:inline-block;margin-top:25px;color:#d7bd7b;text-decoration:none;font-size:12px}
+@media(max-width:650px){main{padding:25px 16px}h1{font-size:30px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}}
+</style>
+</head>
+
+<body>
+<header>
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+</header>
+
+<main>
+<div class="eyebrow">STUDENT SERVICES / CAMPUS VOICE</div>
+<h1>Anonymous Feedback</h1>
+<p class="subtitle">Your voice matters. Share your concerns, complaints and suggestions to help improve our campus.</p>
+
+<section class="panel">
+<div class="notice">
+<strong>Privacy First</strong><br>
+Your name will not be displayed in the complaint list. This page is currently a front-end demo; actual anonymous submission and identity protection will be implemented with the backend later.
+</div>
+</section>
+
+<section class="panel">
+<h2>Submit Your Feedback</h2>
+
+<div class="form-grid">
+<div>
+<label>Feedback Category</label>
+<select id="category">
+<option value="">Select Category</option>
+<option>Academic Issues</option>
+<option>Faculty Related</option>
+<option>Attendance Related</option>
+<option>Infrastructure</option>
+<option>Library</option>
+<option>Hostel</option>
+<option>Transport</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Priority</label>
+<select id="priority">
+<option value="">Select Priority</option>
+<option>Normal</option>
+<option>Important</option>
+<option>Urgent</option>
+</select>
+</div>
+
+<div class="full">
+<label>Subject</label>
+<input type="text" id="subject" placeholder="Enter complaint subject">
+</div>
+
+<div class="full">
+<label>Describe Your Concern</label>
+<textarea id="message" placeholder="Write your complaint or suggestion here..."></textarea>
+</div>
+
+<div class="full">
+<button onclick="submitFeedback()">Submit Anonymously →</button>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Submitted Feedback</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>REFERENCE ID</th>
+<th>CATEGORY</th>
+<th>SUBJECT</th>
+<th>PRIORITY</th>
+<th>STATUS</th>
+</tr>
+</thead>
+<tbody id="feedbackBody">
+<tr>
+<td colspan="5" class="empty">No feedback submitted yet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>How It Works</h2>
+<p class="note">
+1. Select the category of your concern.<br>
+2. Explain the issue clearly.<br>
+3. Submit your feedback.<br>
+4. The authorised college team can review and respond through the complaint management system after backend integration.
+</p>
+</section>
+
+<a href="/" class="back">← Back to Home</a>
+</main>
+
+<script>
+let feedbackList=[];
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
+
+function submitFeedback(){
+let category=document.getElementById("category").value;
+let priority=document.getElementById("priority").value;
+let subject=document.getElementById("subject").value.trim();
+let message=document.getElementById("message").value.trim();
+
+if(!category || !priority || !subject || !message){
+alert("Please fill all the fields.");
+return;
+}
+
+let reference="SC-"+String(Date.now()).slice(-7);
+
+feedbackList.push({
+reference,category,priority,subject,status:"Submitted"
+});
+
+renderFeedback();
+
+document.getElementById("category").value="";
+document.getElementById("priority").value="";
+document.getElementById("subject").value="";
+document.getElementById("message").value="";
+
+alert("Feedback submitted in this demo. Reference ID: "+reference);
+}
+
+function renderFeedback(){
+let body=document.getElementById("feedbackBody");
+
+body.innerHTML=feedbackList.map(item=>`
+<tr>
+<td>${item.reference}</td>
+<td>${escapeHTML(item.category)}</td>
+<td>${escapeHTML(item.subject)}</td>
+<td>${escapeHTML(item.priority)}</td>
+<td class="status">${item.status}</td>
+</tr>
+`).join("");
+}
+</script>
+
+</body>
+</html>

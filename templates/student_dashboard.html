@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111411;border-right:1px solid #393323;padding:30px 20px;flex-shrink:0}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+.menu-title{color:#b49b62;font-size:10px;letter-spacing:2px;margin:38px 10px 15px}
+.link{display:block;padding:13px 14px;margin:5px 0;color:#c6c5bd;text-decoration:none;border-radius:8px;font-size:13px}
+.link:hover,.link.active{background:#28271e;color:#e2c77f}
+main{flex:1;padding:35px 4%;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:38px;margin:10px 0}
+.subtitle{font-size:13px;color:#999}
+.tag{border:1px solid #d7bd7b;border-radius:25px;padding:10px 17px;color:#e2c77f;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
+.stat,.panel{padding:23px;border:1px solid #393323;background:#141711;border-radius:13px}
+.stat small{font-size:10px;color:#aaa;letter-spacing:1px}
+.stat h2{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:#e2c77f;margin:12px 0 0}
+.panel{margin-top:22px}
+.panel h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.module{display:block;padding:23px;background:#10130f;border:1px solid #393323;border-radius:12px;text-decoration:none;color:white;transition:.2s}
+.module:hover{border-color:#d7bd7b;transform:translateY(-3px)}
+.module .icon{font-size:25px;margin-bottom:13px}
+.module h3{font-family:Georgia,serif;font-size:22px;font-weight:normal;margin:0 0 8px}
+.module p{font-size:11px;color:#999;line-height:1.7}
+.module span{color:#e2c77f;font-size:10px}
+.notice{padding:18px;background:#10130f;border-left:3px solid #d7bd7b;border-radius:7px;color:#aaa;font-size:12px;line-height:1.8}
+.footer{margin-top:35px;padding-top:20px;border-top:1px solid #292b26;color:#777;font-size:10px}
+@media(max-width:750px){.layout{display:block}.sidebar{width:100%;padding:18px}.sidebar .menu-title,.sidebar .link{display:none}main{padding:25px 17px}.stats,.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+<div class="menu-title">STUDENT PORTAL</div>
+<a href="/templates/student_dashboard.html" class="link active">⌂ Dashboard</a>
+<a href="/templates/attendance.html" class="link">◷ My Attendance</a>
+<a href="/templates/timetable.html" class="link">▦ Timetable</a>
+<a href="/templates/reports.html" class="link">▤ Academic Reports</a>
+
+<div class="menu-title">STUDENT SERVICES</div>
+<a href="/templates/leave.html" class="link">✉ Leave Application</a>
+<a href="/templates/complaints.html" class="link">◉ Submit Feedback</a>
+<a href="/templates/profile.html" class="link">♙ My Profile</a>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="eyebrow">SMARTCAMPUS / STUDENT PORTAL</div>
+<h1>Welcome, Student.</h1>
+<p class="subtitle">Your personal space for academics and campus activities.</p>
+</div>
+<div class="tag">♙ STUDENT</div>
+</header>
+
+<section class="stats">
+<div class="stat">
+<small>ATTENDANCE</small>
+<h2>--%</h2>
+</div>
+<div class="stat">
+<small>CLASSES ATTENDED</small>
+<h2>--</h2>
+</div>
+<div class="stat">
+<small>ACADEMIC STATUS</small>
+<h2>--</h2>
+</div>
+</section>
+
+<section class="panel">
+<h2>Student Services</h2>
+<div class="grid">
+
+<a href="/templates/attendance.html" class="module">
+<div class="icon">◷</div>
+<h3>My Attendance</h3>
+<p>Check your attendance records and subject-wise attendance.</p>
+<span>VIEW ATTENDANCE →</span>
+</a>
+
+<a href="/templates/timetable.html" class="module">
+<div class="icon">▦</div>
+<h3>Class Timetable</h3>
+<p>View your daily lecture schedule and class timings.</p>
+<span>VIEW TIMETABLE →</span>
+</a>
+
+<a href="/templates/reports.html" class="module">
+<div class="icon">▤</div>
+<h3>Academic Reports</h3>
+<p>Keep track of academic performance and progress.</p>
+<span>VIEW REPORTS →</span>
+</a>
+
+<a href="/templates/leave.html" class="module">
+<div class="icon">✉</div>
+<h3>Leave Application</h3>
+<p>Submit a leave request and check its status.</p>
+<span>APPLY FOR LEAVE →</span>
+</a>
+
+<a href="/templates/complaints.html" class="module">
+<div class="icon">◉</div>
+<h3>Anonymous Feedback</h3>
+<p>Share your concerns or suggestions with the college.</p>
+<span>SHARE FEEDBACK →</span>
+</a>
+
+<a href="/templates/profile.html" class="module">
+<div class="icon">♙</div>
+<h3>My Profile</h3>
+<p>View your personal and academic information.</p>
+<span>VIEW PROFILE →</span>
+</a>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>Campus Updates</h2>
+<div class="notice">
+Your attendance updates, academic information, timetable and college announcements will appear here after database integration.
+</div>
+</section>
+
+<div class="footer">© 2026 SmartCampus · </div>
+</main>
+</div>
+</body>
+</html>

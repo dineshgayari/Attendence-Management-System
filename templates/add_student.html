@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Student | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111411;border-right:1px solid #393323;padding:30px 20px;flex-shrink:0}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+.menu-title{color:#b49b62;font-size:10px;letter-spacing:2px;margin:38px 10px 15px}
+.link{display:block;padding:13px 14px;margin:5px 0;color:#c6c5bd;text-decoration:none;border-radius:8px;font-size:13px}
+.link:hover,.link.active{background:#28271e;color:#e2c77f}
+main{flex:1;padding:35px 5%;min-width:0}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:38px;margin:10px 0}
+.subtitle{font-size:13px;color:#999}
+.panel{max-width:950px;background:#131612;border:1px solid #393323;border-radius:15px;padding:30px;margin-top:30px}
+.panel h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;color:#e2c77f;margin:0 0 25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:flex;flex-direction:column;gap:9px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#c9c5b8}
+input,select,textarea{width:100%;background:#090b0a;border:1px solid #454237;border-radius:8px;padding:13px;color:white;font-size:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#d7bd7b}
+select option{background:#111411}
+textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:13px 22px;border:0;border-radius:8px;background:#d7bd7b;color:#171710;font-weight:bold;font-size:12px;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#292b26;color:#ddd;border:1px solid #454237}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.note{color:#999;font-size:11px;margin-top:20px;line-height:1.7}
+.message{display:none;padding:13px;border-radius:8px;font-size:12px;margin-top:18px;line-height:1.5}
+.message.success{display:block;background:#183321;color:#a9e4b7;border:1px solid #315b3c}
+.message.error{display:block;background:#351b1b;color:#ffb4b4;border:1px solid #713535}
+.footer{margin-top:35px;padding-top:20px;border-top:1px solid #292b26;color:#777;font-size:10px}
+@media(max-width:750px){.layout{display:block}.sidebar{width:100%;padding:18px}.sidebar .menu-title,.sidebar .link{display:none}main{padding:25px 17px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:30px}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+<div class="menu-title">MAIN MENU</div>
+<a href="/templates/admin_dashboard.html" class="link">⌂ Dashboard</a>
+<a href="/templates/students.html" class="link active">♙ Students</a>
+<a href="/templates/attendance.html" class="link">◷ Attendance</a>
+<a href="/templates/reports.html" class="link">▤ Reports</a>
+<div class="menu-title">CAMPUS MANAGEMENT</div>
+<a href="/templates/timetable.html" class="link">▦ Timetable</a>
+<a href="/templates/leave.html" class="link">✉ Leave Requests</a>
+<a href="/templates/complaints.html" class="link">◉ Complaints</a>
+<a href="/templates/profile.html" class="link">♙ My Profile</a>
+</aside>
+
+<main>
+<div class="eyebrow">STUDENT MANAGEMENT / NEW RECORD</div>
+<h1>Add New Student</h1>
+<p class="subtitle">Enter the student's details to prepare their college record.</p>
+
+<section class="panel">
+<h2>Personal Information</h2>
+
+<form id="studentForm">
+<div class="form-grid">
+
+<div class="field">
+<label for="name">Full Name *</label>
+<input id="name" name="name" maxlength="120" placeholder="Enter student's full name" required>
+</div>
+
+<div class="field">
+<label for="roll">Roll Number *</label>
+<input id="roll" name="roll" maxlength="40" placeholder="Enter roll number" required>
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" maxlength="150" placeholder="student@example.com">
+</div>
+
+<div class="field">
+<label for="phone">Mobile Number</label>
+<input id="phone" name="phone" type="tel" maxlength="20" placeholder="Enter mobile number">
+</div>
+
+<div class="field">
+<label for="course">Course / Branch *</label>
+<select id="course" name="course" required>
+<option value="">Select course</option>
+<option>B.Tech Computer Science</option>
+<option>B.Tech Civil Engineering</option>
+<option>B.Tech Mechanical Engineering</option>
+<option>B.Tech Electrical Engineering</option>
+<option>B.Tech Electronics</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="year">Academic Year *</label>
+<select id="year" name="year" required>
+<option value="">Select year</option>
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
+</select>
+</div>
+
+<div class="field">
+<label for="semester">Semester</label>
+<select id="semester" name="semester">
+<option value="">Select semester</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+</div>
+
+<div class="field">
+<label for="dob">Date of Birth</label>
+<input id="dob" name="dob" type="date">
+</div>
+
+<div class="field">
+<label for="gender">Gender</label>
+<select id="gender" name="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+
+<div class="field">
+<label for="admission">Admission Date</label>
+<input id="admission" name="admission" type="date">
+</div>
+
+<div class="field full">
+<label for="address">Address</label>
+<textarea id="address" name="address" maxlength="1000" placeholder="Enter student's address"></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button type="submit" class="btn" id="saveBtn">Save Student</button>
+<a href="/templates/students.html" class="btn secondary">Cancel</a>
+</div>
+
+<div id="message" class="message" role="status"></div>
+<p class="note">Student information will be saved securely in the SmartCampus database.</p>
+</form>
+</section>
+
+<div class="footer">© 2026 SmartCampus ·</div>
+</main>
+</div>
+
+<script>
+const form = document.getElementById("studentForm");
+const saveBtn = document.getElementById("saveBtn");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.className = "message";
+    message.textContent = "";
+
+    const data = {
+        name: document.getElementById("name").value.trim(),
+        roll_number: document.getElementById("roll").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        course: document.getElementById("course").value,
+        year: document.getElementById("year").value,
+        semester: document.getElementById("semester").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        admission_date: document.getElementById("admission").value,
+        address: document.getElementById("address").value.trim()
+    };
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+        const response = await fetch("/api/admin/students", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || result.message || "Student could not be saved.");
+        }
+
+        message.className = "message success";
+        message.textContent = "✓ Student successfully saved in the database!";
+
+        form.reset();
+
+    } catch (error) {
+        message.className = "message error";
+        message.textContent = "Error: " + error.message;
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Student";
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | SmartCampus</title>
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#090b0a;
+    color:#f7f5ef;
+    font-family:Arial,sans-serif;
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+    width:250px;
+    background:#111512;
+    border-right:1px solid #292e2a;
+    padding:25px 18px;
+}
+.brand{
+    color:#d8bd78;
+    font-size:23px;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:#ccc;
+    padding:13px 15px;
+    margin:7px 0;
+    border-radius:8px;
+}
+.sidebar a:hover,.sidebar a.active{
+    background:#29251a;
+    color:#d8bd78;
+}
+.main{flex:1;padding:30px;min-width:0}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+}
+h1{margin:0;color:#d8bd78}
+.subtitle{color:#999;margin-top:8px}
+.logout{
+    background:#b99b58;
+    color:#111;
+    padding:11px 20px;
+    border:0;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+    margin-bottom:28px;
+}
+.stat,.section,.menu-card{
+    background:#141715;
+    border:1px solid #292e2a;
+    border-radius:12px;
+    padding:22px;
+}
+.stat span{color:#aaa;font-size:14px}
+.stat h2{color:#d8bd78;font-size:30px;margin:12px 0 0}
+.section h2{color:#d8bd78;margin-top:0}
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+    margin-top:18px;
+}
+.menu-card{
+    text-decoration:none;
+    color:#f7f5ef;
+    transition:.2s;
+}
+.menu-card:hover{
+    border-color:#b99b58;
+    transform:translateY(-3px);
+}
+.menu-card .symbol{
+    font-size:28px;
+    margin-bottom:14px;
+}
+.menu-card h3{color:#d8bd78;margin:0 0 9px}
+.menu-card p{color:#999;font-size:14px;line-height:1.5;margin:0}
+.notice{
+    margin-top:25px;
+    padding:18px;
+    background:#19170f;
+    border:1px solid #51452b;
+    border-radius:10px;
+    color:#d8bd78;
+}
+@media(max-width:900px){
+    .sidebar{width:210px}
+    .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+    .layout{display:block}
+    .sidebar{width:100%;padding:15px}
+    .brand{margin-bottom:12px}
+    .sidebar nav{
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
+    }
+    .sidebar a{white-space:nowrap}
+    .main{padding:18px}
+    .stats{grid-template-columns:1fr}
+    .menu-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">SmartCampus</div>
+    <nav>
+        <a href="/templates/admin_dashboard.html" class="active">Dashboard</a>
+        <a href="/templates/students.html">Student Management</a>
+        <a href="/templates/attendance.html">Attendance</a>
+        <a href="/templates/attendance_history.html">Attendance History</a>
+        <a href="/templates/reports.html">Reports</a>
+        <a href="/templates/timetable.html">Timetable</a>
+        <a href="/templates/complaints.html">Complaints</a>
+        <a href="/templates/profile.html">Profile</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Welcome to SmartCampus Management System</p>
+        </div>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <span>Total Students</span>
+            <h2 id="totalStudents">--</h2>
+        </div>
+        <div class="stat">
+            <span>Present Today</span>
+            <h2 id="presentToday">--</h2>
+        </div>
+        <div class="stat">
+            <span>Absent Today</span>
+            <h2 id="absentToday">--</h2>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2>Management Panel</h2>
+
+        <div class="menu-grid">
+
+            <a class="menu-card" href="/templates/students.html">
+                <div class="symbol">🎓</div>
+                <h3>Student Management</h3>
+                <p>Add, update, delete and import student records.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/attendance.html">
+                <div class="symbol">📋</div>
+                <h3>Take Attendance</h3>
+                <p>Manage daily student attendance records.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/attendance_history.html">
+                <div class="symbol">📅</div>
+                <h3>Attendance History</h3>
+                <p>View and download saved attendance records.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/reports.html">
+                <div class="symbol">📊</div>
+                <h3>Reports</h3>
+                <p>View student and academic reports.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/timetable.html">
+                <div class="symbol">🗓️</div>
+                <h3>Timetable</h3>
+                <p>View and manage class schedules.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/complaints.html">
+                <div class="symbol">📩</div>
+                <h3>Complaints</h3>
+                <p>Review student complaints and concerns.</p>
+            </a>
+
+            <a class="menu-card" href="/templates/profile.html">
+                <div class="symbol">👤</div>
+                <h3>My Profile</h3>
+                <p>View your admin profile.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <div class="notice">
+        SmartCampus Admin Panel — Manage students, attendance and academic activities.
+    </div>
+
+</main>
+</div>
+
+<script>
+async function logout(){
+    try{
+        const response = await fetch("/api/logout",{
+            method:"POST",
+            credentials:"same-origin"
+        });
+
+        if(response.ok){
+            window.location.href="/";
+        }else{
+            alert("Logout failed. Please try again.");
+        }
+    }catch(error){
+        alert("Unable to logout. Please try again.");
+    }
+}
+
+async function loadDashboard(){
+    try{
+        const response = await fetch("/api/students",{
+            credentials:"same-origin"
+        });
+
+        if(response.ok){
+            const data = await response.json();
+            const students = Array.isArray(data) ? data : (data.students || []);
+            document.getElementById("totalStudents").textContent=students.length;
+        }
+    }catch(error){
+        console.log("Student count unavailable");
+    }
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>
+

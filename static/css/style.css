@@ -1,0 +1,431 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gold: #d7bd7b;
+    --white: #f7f5ef;
+    --muted: #c4c0b6;
+    --black: #080909;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+/* NAVBAR */
+
+.classic-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    animation: fadeDown 1s ease both;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.classic-nav nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.classic-nav nav a {
+    color: #e4e0d7;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.classic-nav nav a:hover {
+    color: var(--gold);
+}
+
+.classic-nav nav .login-link {
+    border: 1px solid var(--gold);
+    padding: 13px 22px;
+    color: var(--gold);
+}
+
+/* HERO BACKGROUND */
+
+.classic-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.62) 0%,
+            rgba(0,0,0,.35) 42%,
+            rgba(0,0,0,.78) 100%
+        ),
+        url("/static/image/campus.png")
+        center center / cover no-repeat;
+
+    background-color: #080808;
+}
+
+.classic-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 10%,
+        rgba(0,0,0,.3) 100%
+    );
+    pointer-events: none;
+}
+
+.classic-hero::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(215,189,123,.2);
+    pointer-events: none;
+}
+
+/* HERO TEXT */
+
+.hero-center {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1050px;
+    padding: 65px 15px 30px;
+    margin: auto;
+    animation: heroReveal 1.4s ease both;
+}
+
+.college-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+}
+
+.hero-center h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 7.5vw, 100px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    text-shadow: 0 5px 30px rgba(0,0,0,.65);
+}
+
+.hero-center h1 span {
+    color: var(--gold);
+}
+
+.hero-center p {
+    color: #e8e4dc;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: .3px;
+    max-width: 570px;
+    margin: 28px auto 38px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.8);
+}
+
+/* GOLD BUTTON */
+
+.gold-button {
+    display: inline-block;
+    padding: 18px 32px;
+    background: var(--gold);
+    color: #15130f;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .35s;
+}
+
+.gold-button span {
+    margin-left: 18px;
+}
+
+.gold-button:hover {
+    background: #f0d99f;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(215,189,123,.3);
+}
+
+/* SCROLL */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    color: white;
+    text-decoration: none;
+    font-size: 9px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+.scroll-indicator i {
+    font-size: 23px;
+    font-style: normal;
+    color: var(--gold);
+    animation: arrowMove 1.5s infinite;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    color: #e0d8c7;
+    font-size: 9px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* ABOUT */
+
+.intro-section {
+    padding: 115px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.intro-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 68px);
+    font-weight: 500;
+    margin: 25px 0;
+    line-height: 1.05;
+}
+
+.intro-section h2 span {
+    color: var(--gold);
+}
+
+.intro-section p {
+    max-width: 580px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* FEATURES */
+
+.features-section {
+    background: #101110;
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.features-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 50px);
+    font-weight: 500;
+    margin: 22px 0 55px;
+}
+
+.classic-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+.classic-features div {
+    border: 1px solid rgba(215,189,123,.2);
+    padding: 38px 30px;
+    transition: .4s;
+}
+
+.classic-features div:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    background: #191a17;
+}
+
+.classic-features div span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.classic-features h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin: 22px 0 12px;
+}
+
+.classic-features p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: #aaa69d;
+    font-size: 11px;
+    line-height: 2;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+footer span {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* ANIMATIONS */
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .classic-nav {
+        padding: 22px 5%;
+    }
+
+    .classic-nav nav {
+        gap: 12px;
+    }
+
+    .classic-nav nav a {
+        font-size: 9px;
+    }
+
+    .classic-nav nav a:nth-child(2),
+    .classic-nav nav a:nth-child(3) {
+        display: none;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .classic-hero {
+        min-height: 780px;
+        background-position: center center;
+    }
+
+    .college-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-center h1 {
+        font-size: clamp(48px, 11vw, 65px);
+    }
+
+    .hero-center p {
+        font-size: 12px;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+        gap: 8px;
+    }
+
+    .intro-section,
+    .features-section {
+        padding: 75px 7%;
+    }
+
+    .classic-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}

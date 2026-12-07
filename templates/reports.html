@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports & Analytics | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111411;border-right:1px solid #393323;padding:30px 20px;flex-shrink:0}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+.menu-title{color:#b49b62;font-size:10px;letter-spacing:2px;margin:38px 10px 15px}
+.link{display:block;padding:13px 14px;margin:5px 0;color:#c6c5bd;text-decoration:none;border-radius:8px;font-size:13px}
+.link:hover,.link.active{background:#28271e;color:#e2c77f}
+main{flex:1;padding:35px 4%;min-width:0}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:38px;margin:10px 0}
+.subtitle{font-size:13px;color:#999}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
+.card,.panel{padding:23px;border:1px solid #393323;background:#141711;border-radius:13px}
+.card small{font-size:10px;color:#aaa;letter-spacing:1px}
+.card h2{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:#e2c77f;margin:12px 0 0}
+.panel{margin-top:20px}
+.panel h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0 0 18px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+select{background:#090b0a;border:1px solid #454237;border-radius:8px;padding:12px;color:white;font-size:12px;outline:none}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.report-card{padding:23px;background:#10130f;border:1px solid #393323;border-radius:12px}
+.report-card .icon{font-size:25px;margin-bottom:15px}
+.report-card h3{font-family:Georgia,serif;font-size:22px;font-weight:normal;margin:0 0 8px}
+.report-card p{font-size:11px;color:#999;line-height:1.7}
+.btn{display:inline-block;padding:11px 17px;border-radius:7px;background:#292b26;color:#e2c77f;text-decoration:none;font-size:11px;border:1px solid #454237;cursor:pointer}
+.btn:hover{border-color:#d7bd7b}
+.note{font-size:11px;color:#999;line-height:1.8}
+.footer{margin-top:35px;padding-top:20px;border-top:1px solid #292b26;color:#777;font-size:10px}
+@media(max-width:750px){.layout{display:block}.sidebar{width:100%;padding:18px}.sidebar .menu-title,.sidebar .link{display:none}main{padding:25px 17px}.stats,.report-grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+<div class="menu-title">MAIN MENU</div>
+<a href="/templates/admin_dashboard.html" class="link">⌂ Dashboard</a>
+<a href="/templates/students.html" class="link">♙ Students</a>
+<a href="/templates/attendance.html" class="link">◷ Attendance</a>
+<a href="/templates/reports.html" class="link active">▤ Reports</a>
+<div class="menu-title">CAMPUS MANAGEMENT</div>
+<a href="/templates/timetable.html" class="link">▦ Timetable</a>
+<a href="/templates/leave.html" class="link">✉ Leave Requests</a>
+<a href="/templates/complaints.html" class="link">◉ Complaints</a>
+<a href="/templates/profile.html" class="link">♙ My Profile</a>
+</aside>
+
+<main>
+<div class="eyebrow">ADMINISTRATION / ANALYTICS</div>
+<h1>Reports & Analytics</h1>
+<p class="subtitle">Understand campus performance through organised reports.</p>
+
+<section class="stats">
+<div class="card">
+<small>ATTENDANCE REPORTS</small>
+<h2>--</h2>
+</div>
+<div class="card">
+<small>ACADEMIC REPORTS</small>
+<h2>--</h2>
+</div>
+<div class="card">
+<small>STUDENT RECORDS</small>
+<h2>--</h2>
+</div>
+</section>
+
+<section class="panel">
+<h2>Report Filters</h2>
+<div class="filters">
+<select id="period">
+<option value="">Select time period</option>
+<option>Daily</option>
+<option>Weekly</option>
+<option>Monthly</option>
+<option>Semester</option>
+<option>Yearly</option>
+</select>
+
+<select id="reportType">
+<option value="">Select report type</option>
+<option>Attendance</option>
+<option>Academic Performance</option>
+<option>Student Records</option>
+<option>Leave Summary</option>
+</select>
+</div>
+<p class="note">Select a period and report type to prepare a report. Live data and export options will be connected later.</p>
+<button class="btn" onclick="prepareReport()">Prepare Report</button>
+</section>
+
+<section class="panel">
+<h2>Report Centre</h2>
+<div class="report-grid">
+
+<div class="report-card">
+<div class="icon">◷</div>
+<h3>Attendance Analysis</h3>
+<p>Review daily, weekly and monthly attendance patterns across classes.</p>
+<button class="btn" onclick="showMessage('Attendance Analysis')">Open Report</button>
+</div>
+
+<div class="report-card">
+<div class="icon">▤</div>
+<h3>Academic Performance</h3>
+<p>Organise academic results, marks and semester performance summaries.</p>
+<button class="btn" onclick="showMessage('Academic Performance')">Open Report</button>
+</div>
+
+<div class="report-card">
+<div class="icon">♙</div>
+<h3>Student Overview</h3>
+<p>View student registration details and course-wise summaries.</p>
+<button class="btn" onclick="showMessage('Student Overview')">Open Report</button>
+</div>
+
+<div class="report-card">
+<div class="icon">✉</div>
+<h3>Leave Summary</h3>
+<p>Review leave applications and their approval status.</p>
+<button class="btn" onclick="showMessage('Leave Summary')">Open Report</button>
+</div>
+
+</div>
+</section>
+
+<div class="footer">© 2026 SmartCampus · </div>
+</main>
+</div>
+
+<script>
+function prepareReport(){
+    const period = document.getElementById("period").value;
+    const type = document.getElementById("reportType").value;
+
+    if(!period || !type){
+        alert("Please select both time period and report type.");
+        return;
+    }
+
+    alert(type + " report for " + period + " selected. Database connection will be added later.");
+}
+
+function showMessage(name){
+    alert(name + " will be available after database connection.");
+}
+</script>
+</body>
+</html>

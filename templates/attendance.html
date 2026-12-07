@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Attendance | SmartCampus</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#111411;border-right:1px solid #393323;padding:28px 18px;flex-shrink:0}
+.brand{color:white;text-decoration:none;font-size:20px;font-weight:bold;letter-spacing:2px}
+.brand span{color:#d7bd7b}
+.menu-title{color:#b49b62;font-size:10px;letter-spacing:2px;margin:38px 10px 15px}
+.link{display:block;padding:13px 14px;margin:5px 0;color:#c6c5bd;text-decoration:none;border-radius:8px;font-size:13px}
+.link.active,.link:hover{background:#28271e;color:#e2c77f}
+main{flex:1;padding:35px 4%;min-width:0}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:36px;margin:10px 0}
+.subtitle{font-size:13px;color:#999}
+.panel{margin-top:25px;padding:25px;border:1px solid #393323;background:#141711;border-radius:13px}
+.panel h2{font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 20px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:13px;align-items:end}
+.field label{display:block;color:#c4ad76;font-size:10px;letter-spacing:1px;margin-bottom:9px}
+input,select{width:100%;background:#090b0a;color:white;border:1px solid #454237;border-radius:8px;padding:13px;font-size:12px;outline:none}
+input:focus,select:focus{border-color:#d7bd7b}
+button{cursor:pointer}
+.btn{border:0;border-radius:8px;padding:13px 20px;background:#d7bd7b;color:#171710;font-size:12px;font-weight:bold}
+.btn.secondary{background:#292b26;color:#ddd;border:1px solid #454237}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.upload-box{border:1px dashed #776642;border-radius:10px;padding:20px;margin-top:20px;background:#10130f}
+.upload-box p{font-size:12px;color:#aaa;line-height:1.6}
+.upload-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.upload-row input{max-width:350px}
+.list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
+.list-heading h2{margin:0;font-size:23px}
+.counter{color:#aaa;font-size:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{color:#c4ad76;font-size:10px;letter-spacing:1px;text-align:left;padding:15px;border-bottom:1px solid #393323}
+td{padding:15px;border-bottom:1px solid #292b26;font-size:12px;color:#ddd}
+.student-name{font-weight:bold;color:#fff}
+.status-buttons{display:flex;gap:9px}
+.status-btn{padding:9px 15px;border-radius:7px;border:1px solid #454237;background:#090b0a;color:#aaa;font-size:11px;font-weight:bold}
+.status-btn.present.selected{background:#173b27;color:#9be0ad;border-color:#39784c}
+.status-btn.absent.selected{background:#421f1f;color:#ffaaa0;border-color:#87443c}
+.empty{text-align:center;padding:35px;color:#999}
+.bottom-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:25px}
+.summary{font-size:12px;color:#aaa;line-height:2}
+.summary strong{color:#e2c77f}
+.message{display:none;padding:13px;border-radius:8px;margin-top:18px;font-size:12px;line-height:1.6}
+.message.success{display:block;background:#183222;color:#a5e4b6}
+.message.error{display:block;background:#381c1c;color:#ffb0a8}
+@media(max-width:950px){.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.layout{display:block}.sidebar{width:100%;padding:18px}.sidebar .menu-title,.sidebar .link{display:none}main{padding:25px 16px}h1{font-size:29px}}
+@media(max-width:430px){.filters{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <a href="/" class="brand">SMART<span>CAMPUS</span></a>
+    <div class="menu-title">MAIN MENU</div>
+    <a href="/templates/teacher_dashboard.html" class="link">Dashboard</a>
+    <a href="/templates/attendance.html" class="link active">Take Attendance</a>
+    <a href="/templates/students.html" class="link">Students</a>
+    <a href="/templates/reports.html" class="link">Reports</a>
+    <div class="menu-title">MANAGEMENT</div>
+    <a href="/templates/timetable.html" class="link">Timetable</a>
+    <a href="/templates/leave.html" class="link">Leave Requests</a>
+    <a href="/templates/profile.html" class="link">My Profile</a>
+</aside>
+
+<main>
+    <div class="eyebrow">TEACHER PANEL / ATTENDANCE</div>
+    <h1>Take Attendance</h1>
+    <p class="subtitle">Upload your student Excel file or load existing students, mark attendance and save.</p>
+
+    <section class="panel">
+        <h2>Upload Student Excel</h2>
+
+        <div class="upload-box">
+            <div class="upload-row">
+                <input type="file" id="excelFile" accept=".xlsx">
+                <button class="btn" id="uploadButton" type="button">Upload Excel</button>
+            </div>
+            <p>
+                Excel file format: .xlsx<br>
+                Required columns: Student Name and Roll Number.<br>
+                Optional columns: Branch, Semester, Year, Email and Phone.<br>
+                Imported student records will be saved permanently in the database.
+            </p>
+        </div>
+
+        <div id="uploadMessage" class="message"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Class Details</h2>
+
+        <div class="filters">
+            <div class="field">
+                <label>ATTENDANCE DATE</label>
+                <input type="date" id="attendanceDate">
+            </div>
+
+            <div class="field">
+                <label>SUBJECT</label>
+                <input type="text" id="subject" placeholder="Enter subject">
+            </div>
+
+            <div class="field">
+                <label>BRANCH</label>
+                <select id="branch">
+                    <option value="">All Branches</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>SEMESTER</label>
+                <select id="semester">
+                    <option value="">All Semesters</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top:18px">
+            <button class="btn" id="loadButton" type="button">Open Student List</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="list-heading">
+            <h2>Student Attendance Register</h2>
+            <div class="counter" id="studentCount">0 Students</div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ROLL NUMBER</th>
+                        <th>STUDENT NAME</th>
+                        <th>BRANCH</th>
+                        <th>MARK ATTENDANCE</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                    <tr>
+                        <td colspan="4" class="empty">Upload Excel or load existing students.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="summary">
+                Present: <strong id="presentCount">0</strong>
+                &nbsp; | &nbsp;
+                Absent: <strong id="absentCount">0</strong>
+                &nbsp; | &nbsp;
+                Not Marked: <strong id="unmarkedCount">0</strong>
+            </div>
+            <button class="btn" id="saveButton" type="button">Save Attendance</button>
+        </div>
+    </section>
+</main>
+</div>
+
+<script>
+const dateInput = document.getElementById("attendanceDate");
+const subjectInput = document.getElementById("subject");
+const branchInput = document.getElementById("branch");
+const semesterInput = document.getElementById("semester");
+
+const table = document.getElementById("attendanceTable");
+const message = document.getElementById("message");
+const uploadMessage = document.getElementById("uploadMessage");
+
+const loadButton = document.getElementById("loadButton");
+const saveButton = document.getElementById("saveButton");
+const uploadButton = document.getElementById("uploadButton");
+
+let students = [];
+
+dateInput.value = new Date().toLocaleDateString("en-CA");
+
+function showMessage(element,text,type){
+    element.textContent = text;
+    element.className = "message " + type;
+}
+
+function clearMessage(element){
+    element.textContent = "";
+    element.className = "message";
+}
+
+async function loadFilters(){
+    try{
+        const response = await fetch("/api/students");
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Unable to load student records.");
+        }
+
+        const branches = [...new Set(
+            (data.students || []).map(s => s.course).filter(Boolean)
+        )];
+
+        const semesters = [...new Set(
+            (data.students || []).map(s => s.semester).filter(Boolean)
+        )];
+
+        branchInput.innerHTML = '<option value="">All Branches</option>';
+        semesterInput.innerHTML = '<option value="">All Semesters</option>';
+
+        branches.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            branchInput.appendChild(option);
+        });
+
+        semesters.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            semesterInput.appendChild(option);
+        });
+
+    }catch(error){
+        showMessage(message,error.message,"error");
+    }
+}
+
+async function uploadExcel(){
+    clearMessage(uploadMessage);
+
+    const file = document.getElementById("excelFile").files[0];
+
+    if(!file){
+        showMessage(uploadMessage,"Please select an Excel file first.","error");
+        return;
+    }
+
+    if(!file.name.toLowerCase().endsWith(".xlsx")){
+        showMessage(uploadMessage,"Please select an .xlsx Excel file.","error");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file",file);
+
+    uploadButton.disabled = true;
+    uploadButton.textContent = "Uploading...";
+
+    try{
+        const response = await fetch("/api/students/import",{
+            method:"POST",
+            body:formData
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Excel upload failed.");
+        }
+
+        const details =
+            "Import completed. Added: " + data.inserted +
+            " | Duplicates skipped: " + data.duplicates_skipped +
+            " | Invalid rows: " + data.invalid_rows;
+
+        showMessage(uploadMessage,details,"success");
+
+        await loadFilters();
+
+        document.getElementById("excelFile").value = "";
+
+    }catch(error){
+        showMessage(uploadMessage,error.message,"error");
+    }finally{
+        uploadButton.disabled = false;
+        uploadButton.textContent = "Upload Excel";
+    }
+}
+
+function updateSummary(){
+    const present = students.filter(s => s.status === "Present").length;
+    const absent = students.filter(s => s.status === "Absent").length;
+    const unmarked = students.length - present - absent;
+
+    document.getElementById("presentCount").textContent = present;
+    document.getElementById("absentCount").textContent = absent;
+    document.getElementById("unmarkedCount").textContent = unmarked;
+    document.getElementById("studentCount").textContent = students.length + " Students";
+}
+
+function markStudent(studentId,status){
+    const student = students.find(s => String(s.id) === String(studentId));
+    if(!student) return;
+
+    student.status = status;
+
+    const row = document.querySelector('[data-student-id="' + studentId + '"]');
+    if(!row) return;
+
+    row.querySelector(".present").classList.toggle("selected",status === "Present");
+    row.querySelector(".absent").classList.toggle("selected",status === "Absent");
+
+    updateSummary();
+}
+
+function displayStudents(){
+    table.innerHTML = "";
+
+    if(students.length === 0){
+        table.innerHTML = '<tr><td colspan="4" class="empty">No students found in this class.</td></tr>';
+        updateSummary();
+        return;
+    }
+
+    students.forEach(student => {
+        const row = document.createElement("tr");
+        row.dataset.studentId = student.id;
+
+        const roll = document.createElement("td");
+        roll.textContent = student.roll_number || "-";
+
+        const name = document.createElement("td");
+        name.className = "student-name";
+        name.textContent = student.name || "-";
+
+        const branch = document.createElement("td");
+        branch.textContent = student.course || "-";
+
+        const statusCell = document.createElement("td");
+        const buttons = document.createElement("div");
+        buttons.className = "status-buttons";
+
+        const present = document.createElement("button");
+        present.type = "button";
+        present.textContent = "Present";
+        present.className = "status-btn present";
+
+        const absent = document.createElement("button");
+        absent.type = "button";
+        absent.textContent = "Absent";
+        absent.className = "status-btn absent";
+
+        present.addEventListener("click",() => markStudent(student.id,"Present"));
+        absent.addEventListener("click",() => markStudent(student.id,"Absent"));
+
+        if(student.status === "Present") present.classList.add("selected");
+        if(student.status === "Absent") absent.classList.add("selected");
+
+        buttons.appendChild(present);
+        buttons.appendChild(absent);
+        statusCell.appendChild(buttons);
+
+        row.appendChild(roll);
+        row.appendChild(name);
+        row.appendChild(branch);
+        row.appendChild(statusCell);
+
+        table.appendChild(row);
+    });
+
+    updateSummary();
+}
+
+async function loadStudents(){
+    clearMessage(message);
+
+    if(!dateInput.value){
+        showMessage(message,"Please select attendance date.","error");
+        return;
+    }
+
+    if(!subjectInput.value.trim()){
+        showMessage(message,"Please enter subject name.","error");
+        return;
+    }
+
+    loadButton.disabled = true;
+    loadButton.textContent = "Loading...";
+
+    try{
+        const params = new URLSearchParams({
+            date:dateInput.value,
+            subject:subjectInput.value.trim(),
+            branch:branchInput.value,
+            semester:semesterInput.value
+        });
+
+        const response = await fetch("/api/attendance/students?" + params.toString());
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Unable to load student list.");
+        }
+
+        students = (data.students || []).map(student => ({
+            ...student,
+            status:student.attendance_status || ""
+        }));
+
+        displayStudents();
+
+        showMessage(message,students.length + " students loaded. Mark their attendance.","success");
+
+    }catch(error){
+        students = [];
+        displayStudents();
+        showMessage(message,error.message,"error");
+    }finally{
+        loadButton.disabled = false;
+        loadButton.textContent = "Open Student List";
+    }
+}
+
+async function saveAttendance(){
+    clearMessage(message);
+
+    if(students.length === 0){
+        showMessage(message,"First open the student list.","error");
+        return;
+    }
+
+    if(students.some(s => !["Present","Absent"].includes(s.status))){
+        showMessage(message,"Please mark every student's attendance first.","error");
+        return;
+    }
+
+    if(!confirm("Save attendance for " + students.length + " students?")) return;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try{
+        const response = await fetch("/api/attendance/save",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                date:dateInput.value,
+                subject:subjectInput.value.trim(),
+                attendance:students.map(student => ({
+                    student_id:student.id,
+                    status:student.status
+                }))
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Attendance could not be saved.");
+        }
+
+        showMessage(message,"Attendance saved successfully! Records saved: " + data.saved,"success");
+
+    }catch(error){
+        showMessage(message,error.message,"error");
+    }finally{
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Attendance";
+    }
+}
+
+uploadButton.addEventListener("click",uploadExcel);
+loadButton.addEventListener("click",loadStudents);
+saveButton.addEventListener("click",saveAttendance);
+
+loadFilters();
+</script>
+
+</body>
+</html>

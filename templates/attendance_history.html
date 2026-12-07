@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance History | SmartCampus</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#090b0a;
+    color:#f7f5ef;
+    font-family:Arial,sans-serif;
+}
+.container{padding:30px;max-width:1200px;margin:auto}
+h1{color:#d8bd78;margin-bottom:8px}
+.subtitle{color:#999;margin-bottom:25px}
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    background:#141715;
+    padding:20px;
+    border:1px solid #292e2a;
+    border-radius:12px;
+}
+input,button{
+    padding:12px;
+    border-radius:7px;
+    border:1px solid #343a34;
+    background:#0c100e;
+    color:white;
+}
+button{
+    background:#b99b58;
+    color:#111;
+    border:0;
+    cursor:pointer;
+    font-weight:bold;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:22px 0;
+}
+.stat{
+    background:#141715;
+    padding:20px;
+    border:1px solid #292e2a;
+    border-radius:10px;
+}
+.stat span{color:#aaa;font-size:13px}
+.stat h2{margin:10px 0 0;color:#d8bd78}
+.table-wrap{
+    overflow-x:auto;
+    background:#141715;
+    border:1px solid #292e2a;
+    border-radius:10px;
+}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #292e2a;
+}
+th{color:#d8bd78}
+.present{color:#62d69b;font-weight:bold}
+.absent{color:#ff7777;font-weight:bold}
+#message{color:#d8bd78;margin:15px 0}
+@media(max-width:600px){
+    .container{padding:15px}
+    .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Attendance History</h1>
+<p class="subtitle">View saved student attendance records</p>
+
+<div class="filters">
+    <input type="date" id="date">
+    <input type="text" id="subject" placeholder="Subject (optional)">
+    <button onclick="loadAttendance()">View Attendance</button>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <span>Total Students</span>
+        <h2 id="total">0</h2>
+    </div>
+    <div class="stat">
+        <span>Present</span>
+        <h2 id="present">0</h2>
+    </div>
+    <div class="stat">
+        <span>Absent</span>
+        <h2 id="absent">0</h2>
+    </div>
+</div>
+
+<p id="message">Select a date and click View Attendance.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+    <th>#</th>
+    <th>Student Name</th>
+    <th>Roll Number</th>
+    <th>Subject</th>
+    <th>Status</th>
+</tr>
+</thead>
+<tbody id="attendanceRows">
+<tr>
+    <td colspan="5">No records loaded</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+async function loadAttendance(){
+
+    const date = document.getElementById("date").value;
+    const subject = document.getElementById("subject").value.trim();
+
+    if(!date){
+        document.getElementById("message").textContent =
+            "Please select a date.";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "Loading attendance...";
+
+    try{
+        const params = new URLSearchParams({date});
+
+        if(subject){
+            params.append("subject", subject);
+        }
+
+        const response = await fetch(
+            "/api/attendance/history?" + params.toString()
+        );
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Unable to load attendance");
+        }
+
+        document.getElementById("total").textContent =
+            data.stats.total;
+
+        document.getElementById("present").textContent =
+            data.stats.present;
+
+        document.getElementById("absent").textContent =
+            data.stats.absent;
+
+        const tbody = document.getElementById("attendanceRows");
+        tbody.innerHTML = "";
+
+        if(data.records.length === 0){
+            tbody.innerHTML =
+                '<tr><td colspan="5">No attendance records found</td></tr>';
+            document.getElementById("message").textContent =
+                "No saved attendance found for this date.";
+            return;
+        }
+
+        data.records.forEach((student,index)=>{
+            const row = document.createElement("tr");
+
+            const values = [
+                index+1,
+                student.name,
+                student.roll_number,
+                student.subject,
+                student.status
+            ];
+
+            values.forEach((value,i)=>{
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+
+                if(i === 4){
+                    cell.className =
+                        student.status === "Present" ? "present" : "absent";
+                }
+
+                row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+        });
+
+        document.getElementById("message").textContent =
+            "Attendance history loaded successfully.";
+
+    }catch(error){
+        document.getElementById("message").textContent =
+            error.message;
+    }
+}
+</script>
+
+</body>
+</html>

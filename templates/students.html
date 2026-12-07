@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management | SmartCampus</title>
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10110f;color:#f5f2e9;font-family:Arial,sans-serif}
+.container{padding:35px;max-width:1500px;margin:auto}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.header-buttons{display:flex;gap:12px;flex-wrap:wrap}
+h1{font-size:30px;margin-bottom:8px}
+p{color:#aaa}
+.btn{background:#c5a66b;color:#151515;padding:11px 17px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:14px}
+.btn:hover{background:#dfc28a}
+.upload-btn{background:#34372f;color:#f5f2e9;border:1px solid #c5a66b}
+.small-btn{padding:8px 11px;margin:2px;font-size:12px}
+.delete-btn{background:#713b36;color:white}
+.search{width:100%;padding:15px;margin:25px 0;background:#20211e;border:1px solid #444;color:white;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.card{background:#1c1e1b;padding:22px;border:1px solid #333;border-radius:12px}
+.number{font-size:30px;color:#c5a66b;font-weight:bold}
+.tablebox{overflow-x:auto;margin-top:25px;background:#1c1e1b;border-radius:12px;padding:20px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #383a35}
+th{color:#c5a66b}
+.empty{text-align:center;padding:35px;color:#aaa}
+.status{color:#9cdda8}
+.error{color:#ff9999;text-align:center;padding:20px}
+.upload-info{color:#aaa;font-size:13px;margin-top:10px;line-height:1.6}
+.message{display:none;margin-top:18px;padding:15px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
+.message.success{display:block;background:#1c2a20;border:1px solid #668d68;color:#c8e8cd}
+.message.failure{display:block;background:#2b1d1b;border:1px solid #a65d5d;color:#ffd0ca}
+#excelFile{display:none}
+button:disabled{opacity:.6;cursor:not-allowed}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1000;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-content{width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:#1c1e1b;border:1px solid #62543a;border-radius:14px;padding:25px}
+.modal-content h2{color:#c5a66b;margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{color:#c9c5ba;font-size:13px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px;background:#10110f;border:1px solid #484840;border-radius:7px;color:white;font:inherit}
+.form-group textarea{min-height:75px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.cancel-btn{background:#444;color:white}
+@media(max-width:650px){
+.container{padding:18px}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
+.header-buttons{width:100%}
+.header-buttons .btn{flex:1;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<div>
+<h1>Student Management</h1>
+<p>Manage and view all student records</p>
+</div>
+
+<div class="header-buttons">
+<button class="btn upload-btn" id="uploadButton" type="button">Upload Excel</button>
+<a href="/templates/add_student.html" class="btn">+ Add Student</a>
+<input type="file" id="excelFile" accept=".xlsx">
+</div>
+</div>
+
+<p class="upload-info">
+Upload Excel (.xlsx). Required columns: Student Name and Roll Number.
+Optional: Email, Phone, Course, Year, Semester, Midterm Marks and Backlogs.
+</p>
+
+<div id="message" class="message"></div>
+
+<div class="stats">
+<div class="card">
+<p>Total Students</p>
+<div class="number" id="total">0</div>
+</div>
+<div class="card">
+<p>Active Students</p>
+<div class="number" id="active">0</div>
+</div>
+<div class="card">
+<p>Branches</p>
+<div class="number" id="branches">0</div>
+</div>
+</div>
+
+<input class="search" id="search" type="text"
+placeholder="Search by student name or roll number...">
+
+<div class="tablebox">
+<h3>Student Directory</h3>
+<table>
+<thead>
+<tr>
+<th>Student Name</th>
+<th>Roll Number</th>
+<th>Branch</th>
+<th>Semester</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="studentList">
+<tr><td colspan="6" class="empty">Loading student records...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div class="modal" id="editModal">
+<div class="modal-content">
+<h2>Edit Student Details</h2>
+
+<form id="editForm">
+<input type="hidden" id="edit_id">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Student Name *</label>
+<input id="edit_name" required maxlength="100">
+</div>
+
+<div class="form-group">
+<label>Roll Number *</label>
+<input id="edit_roll_number" required maxlength="50">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input id="edit_email" type="email">
+</div>
+
+<div class="form-group">
+<label>Phone</label>
+<input id="edit_phone">
+</div>
+
+<div class="form-group">
+<label>Course / Branch</label>
+<input id="edit_course">
+</div>
+
+<div class="form-group">
+<label>Year</label>
+<select id="edit_year">
+<option value="">Select Year</option>
+<option>1st</option>
+<option>2nd</option>
+<option>3rd</option>
+<option>4th</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Semester</label>
+<select id="edit_semester">
+<option value="">Select Semester</option>
+<option>1st</option><option>2nd</option>
+<option>3rd</option><option>4th</option>
+<option>5th</option><option>6th</option>
+<option>7th</option><option>8th</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Date of Birth</label>
+<input id="edit_dob" type="date">
+</div>
+
+<div class="form-group">
+<label>Gender</label>
+<select id="edit_gender">
+<option value="">Select Gender</option>
+<option>Male</option><option>Female</option><option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Admission Date</label>
+<input id="edit_admission_date" type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="edit_status">
+<option>Active</option>
+<option>Inactive</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label>Address</label>
+<textarea id="edit_address"></textarea>
+</div>
+
+</div>
+
+<div class="modal-actions">
+<button type="button" class="btn cancel-btn" onclick="closeEdit()">Cancel</button>
+<button type="submit" class="btn" id="saveEditButton">Save Changes</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+let allStudents = [];
+
+const studentList = document.getElementById("studentList");
+const searchInput = document.getElementById("search");
+const excelFile = document.getElementById("excelFile");
+const uploadButton = document.getElementById("uploadButton");
+const messageBox = document.getElementById("message");
+
+
+/* LOAD STUDENTS */
+
+async function loadStudents(){
+
+studentList.innerHTML =
+`<tr><td colspan="6" class="empty">Loading...</td></tr>`;
+
+try{
+
+const response = await fetch("/api/students");
+const result = await response.json();
+
+if(!response.ok){
+throw new Error(result.error || "Unable to load students");
+}
+
+allStudents = result.students || [];
+
+document.getElementById("total").textContent =
+result.stats?.total ?? allStudents.length;
+
+document.getElementById("active").textContent =
+result.stats?.active ??
+allStudents.filter(s=>s.status==="Active").length;
+
+document.getElementById("branches").textContent =
+result.stats?.branches ??
+new Set(allStudents.map(s=>s.course).filter(Boolean)).size;
+
+displayStudents(allStudents);
+
+}catch(error){
+
+studentList.innerHTML =
+`<tr><td colspan="6" class="error">
+Error loading students: ${escapeHTML(error.message)}
+</td></tr>`;
+
+}
+
+}
+
+
+/* DISPLAY STUDENTS WITH EDIT AND DELETE */
+
+function displayStudents(students){
+
+if(!students.length){
+studentList.innerHTML =
+`<tr><td colspan="6" class="empty">No student records available.</td></tr>`;
+return;
+}
+
+studentList.innerHTML = students.map(student=>`
+<tr>
+<td>${escapeHTML(student.name || "-")}</td>
+<td>${escapeHTML(student.roll_number || "-")}</td>
+<td>${escapeHTML(student.course || "-")}</td>
+<td>${escapeHTML(student.semester || "-")}</td>
+<td class="status">${escapeHTML(student.status || "-")}</td>
+<td>
+<button class="btn small-btn" type="button"
+onclick="openEdit(${Number(student.id)})">Edit</button>
+
+<button class="btn small-btn delete-btn" type="button"
+onclick="deleteStudent(${Number(student.id)})">Delete</button>
+</td>
+</tr>
+`).join("");
+
+}
+
+
+/* SEARCH */
+
+function searchStudents(){
+
+const value = searchInput.value.trim().toLowerCase();
+
+const filtered = allStudents.filter(s=>
+(s.name || "").toLowerCase().includes(value) ||
+(s.roll_number || "").toLowerCase().includes(value)
+);
+
+displayStudents(filtered);
+
+}
+
+
+/* OPEN EDIT */
+
+function openEdit(id){
+
+const s = allStudents.find(item=>Number(item.id)===Number(id));
+
+if(!s){
+showMessage("Student record not found.",true);
+return;
+}
+
+const fields = [
+"id","name","roll_number","email","phone","course",
+"year","semester","dob","gender","admission_date",
+"status","address"
+];
+
+document.getElementById("edit_id").value = s.id ?? "";
+
+fields.slice(1).forEach(field=>{
+const element = document.getElementById("edit_"+field);
+if(element) element.value = s[field] ?? "";
+});
+
+document.getElementById("editModal").classList.add("show");
+
+}
+
+
+/* CLOSE EDIT */
+
+function closeEdit(){
+document.getElementById("editModal").classList.remove("show");
+}
+
+
+/* UPDATE STUDENT */
+
+document.getElementById("editForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+const button = document.getElementById("saveEditButton");
+
+const payload = {
+id:document.getElementById("edit_id").value,
+name:document.getElementById("edit_name").value.trim(),
+roll_number:document.getElementById("edit_roll_number").value.trim(),
+email:document.getElementById("edit_email").value.trim(),
+phone:document.getElementById("edit_phone").value.trim(),
+course:document.getElementById("edit_course").value.trim(),
+year:document.getElementById("edit_year").value,
+semester:document.getElementById("edit_semester").value,
+dob:document.getElementById("edit_dob").value,
+gender:document.getElementById("edit_gender").value,
+admission_date:document.getElementById("edit_admission_date").value,
+status:document.getElementById("edit_status").value,
+address:document.getElementById("edit_address").value.trim()
+};
+
+button.disabled = true;
+button.textContent = "Saving...";
+
+try{
+
+const response = await fetch("/api/admin/students/update",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+
+const result = await response.json();
+
+if(!response.ok){
+throw new Error(result.error || "Update failed");
+}
+
+closeEdit();
+showMessage(result.message || "Student updated successfully.");
+await loadStudents();
+
+}catch(error){
+
+showMessage(error.message,true);
+
+}finally{
+
+button.disabled = false;
+button.textContent = "Save Changes";
+
+}
+
+});
+
+
+/* DELETE STUDENT */
+
+async function deleteStudent(id){
+
+const student = allStudents.find(s=>Number(s.id)===Number(id));
+
+if(!student)return;
+
+if(!confirm("Delete "+student.name+" ("+student.roll_number+")?")){
+return;
+}
+
+try{
+
+const response = await fetch("/api/admin/students/delete",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({id})
+});
+
+const result = await response.json();
+
+if(!response.ok){
+throw new Error(result.error || "Delete failed");
+}
+
+showMessage(result.message || "Student deleted successfully.");
+await loadStudents();
+
+}catch(error){
+
+showMessage(error.message,true);
+
+}
+
+}
+
+
+/* EXCEL UPLOAD */
+
+uploadButton.addEventListener("click",()=>{
+excelFile.click();
+});
+
+excelFile.addEventListener("change",async()=>{
+
+const file = excelFile.files[0];
+
+if(!file)return;
+
+if(!file.name.toLowerCase().endsWith(".xlsx")){
+showMessage("Please select a valid .xlsx file.",true);
+excelFile.value="";
+return;
+}
+
+const formData = new FormData();
+formData.append("file",file);
+
+uploadButton.disabled = true;
+uploadButton.textContent = "Uploading...";
+
+showMessage("Uploading Excel file. Please wait...");
+
+try{
+
+const response = await fetch("/api/students/import",{
+method:"POST",
+body:formData
+});
+
+const result = await response.json();
+
+if(!response.ok){
+throw new Error(result.error || "Excel upload failed");
+}
+
+showMessage(
+"Excel import completed. Rows processed: "+
+(result.processed_rows ?? 0)+
+". New students added: "+
+(result.inserted ?? 0)+
+". Duplicates skipped: "+
+(result.duplicates_skipped ?? 0)+
+". Invalid rows: "+
+(result.invalid_rows ?? 0)
+);
+
+await loadStudents();
+
+}catch(error){
+
+showMessage(error.message,true);
+
+}finally{
+
+uploadButton.disabled = false;
+uploadButton.textContent = "Upload Excel";
+excelFile.value="";
+
+}
+
+});
+
+
+/* MESSAGE */
+
+function showMessage(message,isError=false){
+
+messageBox.textContent = message;
+messageBox.className = "message "+(isError?"failure":"success");
+messageBox.style.display = "block";
+
+}
+
+
+/* HTML SECURITY */
+
+function escapeHTML(value){
+
+return String(value).replace(/[&<>"']/g,ch=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[ch]);
+
+}
+
+
+/* EVENTS */
+
+searchInput.addEventListener("input",searchStudents);
+
+document.getElementById("editModal").addEventListener("click",event=>{
+if(event.target.id==="editModal")closeEdit();
+});
+
+loadStudents();
+
+</script>
+</body>
+</html>

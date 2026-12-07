@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampus | Secure Access</title>
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+.login-page{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:120px 20px 50px;background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.8)),url("/static/image/campus.png") center/cover no-repeat}
+.login-card{width:100%;max-width:490px;padding:42px;border-radius:25px;background:rgba(19,21,19,.94);border:1px solid rgba(215,189,123,.4);box-shadow:0 25px 80px rgba(0,0,0,.6)}
+.login-heading{text-align:center;margin-bottom:28px}
+.login-heading span{color:var(--gold);font-size:10px;letter-spacing:3px}
+.login-heading h1{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:500;margin:12px 0}
+.login-heading p{color:#aaa;font-size:12px}
+.login-divider{width:55px;height:2px;background:var(--gold);margin:18px auto}
+.role-title{color:#ddd;font-size:11px;letter-spacing:1px;margin-bottom:13px}
+.role-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.role-option{min-height:76px;border:1px solid #444;border-radius:13px;background:#191a18;color:white;cursor:pointer;transition:.3s}
+.role-option:hover,.role-option.active{border-color:var(--gold);background:rgba(215,189,123,.13);color:var(--gold)}
+.role-icon{display:block;font-size:19px;margin-bottom:5px}
+.role-option strong{display:block;font-size:12px}
+.role-option small{display:block;color:#aaa;font-size:9px;margin-top:4px}
+.login-form label{display:block;color:var(--gold);font-size:10px;letter-spacing:1.5px;margin:18px 0 9px}
+.login-form input{width:100%;padding:15px;border:1px solid #444;border-radius:10px;background:#22231f;color:white;font-size:12px;outline:none;box-sizing:border-box}
+.login-form input:focus{border-color:var(--gold)}
+.login-submit{width:100%;padding:16px;margin-top:25px;border:0;border-radius:10px;background:linear-gradient(110deg,#c6a75e,#ead69f);color:#17140d;font-weight:800;letter-spacing:2px;cursor:pointer}
+.login-submit:disabled{opacity:.6;cursor:wait}
+.login-message{margin-top:15px;text-align:center;font-size:12px;line-height:1.6;color:#f0c5a4;min-height:18px}
+.mode-switch{text-align:center;margin-top:20px;color:#aaa;font-size:12px}
+.mode-switch button{background:none;border:0;color:var(--gold);cursor:pointer;font-weight:bold}
+.back-home{display:block;text-align:center;margin-top:23px;color:#aaa;font-size:10px;text-decoration:none}
+.back-home:hover{color:var(--gold)}
+.hidden{display:none}
+@media(max-width:500px){.login-card{padding:28px 20px}.login-heading h1{font-size:42px}}
+</style>
+</head>
+
+<body>
+
+<header class="classic-nav">
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+<nav><a href="/">Home</a></nav>
+</header>
+
+<main class="login-page">
+<section class="login-card">
+
+<div class="login-heading">
+<span>SMART CAMPUS PORTAL</span>
+<h1 id="heading">Welcome Back.</h1>
+<p id="subheading">Secure access to your campus portal.</p>
+<div class="login-divider"></div>
+</div>
+
+<div class="role-title">SELECT YOUR PORTAL</div>
+
+<div class="role-options">
+<button type="button" class="role-option active" data-role="admin">
+<span class="role-icon">♛</span><strong>Admin</strong><small>Management Portal</small>
+</button>
+<button type="button" class="role-option" data-role="teacher">
+<span class="role-icon">✦</span><strong>Teacher</strong><small>Faculty Portal</small>
+</button>
+<button type="button" class="role-option" data-role="student">
+<span class="role-icon">◈</span><strong>Student</strong><small>Student Portal</small>
+</button>
+<button type="button" class="role-option" data-role="parent">
+<span class="role-icon">⌂</span><strong>Parent</strong><small>Parent Portal</small>
+</button>
+</div>
+
+<form class="login-form" id="authForm">
+
+<label>USER ID</label>
+<input type="text" id="username" placeholder="Enter your User ID" required autocomplete="username">
+
+<div id="passwordField">
+<label>PASSWORD</label>
+<input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+</div>
+
+<div id="confirmField" class="hidden">
+<label>CONFIRM PASSWORD</label>
+<input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password">
+</div>
+
+<button type="submit" class="login-submit" id="submitButton">SIGN IN →</button>
+<div class="login-message" id="message" role="status"></div>
+</form>
+
+<div class="mode-switch" id="modeSwitch">
+New to SmartCampus?
+<button type="button" id="switchMode">Create Account</button>
+</div>
+
+<a href="/" class="back-home">← BACK TO HOMEPAGE</a>
+
+</section>
+</main>
+
+<script>
+let selectedRole = "admin";
+let isRegister = false;
+
+const roleButtons = document.querySelectorAll(".role-option");
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+const switchMode = document.getElementById("switchMode");
+const modeSwitch = document.getElementById("modeSwitch");
+const passwordField = document.getElementById("passwordField");
+const confirmField = document.getElementById("confirmField");
+const confirmPassword = document.getElementById("confirmPassword");
+
+function updateMode() {
+    document.getElementById("heading").textContent =
+        isRegister ? "Create Account." : "Welcome Back.";
+
+    document.getElementById("subheading").textContent =
+        isRegister ? "Join your SmartCampus portal." : "Secure access to your campus portal.";
+
+    submitButton.textContent = isRegister ? "CREATE ACCOUNT →" : "SIGN IN →";
+
+    passwordField.querySelector("label").textContent =
+        isRegister ? "CREATE PASSWORD" : "PASSWORD";
+
+    confirmField.classList.toggle("hidden", !isRegister);
+    confirmPassword.required = isRegister;
+
+    modeSwitch.classList.toggle("hidden", selectedRole === "admin");
+
+    switchMode.textContent = isRegister ? "Sign In" : "Create Account";
+    modeSwitch.firstChild.textContent =
+        isRegister ? "Already registered? " : "New to SmartCampus? ";
+
+    message.textContent = "";
+}
+
+roleButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        roleButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        selectedRole = button.dataset.role;
+        isRegister = false;
+        updateMode();
+    });
+});
+
+switchMode.addEventListener("click", () => {
+    if (selectedRole === "admin") return;
+
+    isRegister = !isRegister;
+    updateMode();
+});
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (isRegister && password !== confirmPassword.value) {
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    message.textContent = isRegister ? "Creating your account..." : "Verifying your account...";
+
+    try {
+        const response = await fetch(
+            isRegister ? "/api/register" : "/api/login",
+            {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    username: username,
+                    password: password,
+                    role: selectedRole
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error || "Something went wrong.";
+            return;
+        }
+
+        if (isRegister) {
+            isRegister = false;
+            form.reset();
+            updateMode();
+            message.textContent = "Account created successfully! Please sign in.";
+        } else {
+            window.location.href = result.redirect;
+        }
+
+    } catch (error) {
+        message.textContent = "Server connection failed. Please try again.";
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
+updateMode();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#111411;border-bottom:1px solid #393323}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+main{max-width:1100px;margin:auto;padding:35px 5%}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-size:38px;font-weight:normal;margin:12px 0}
+.subtitle{font-size:13px;color:#999}
+.profile-header{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.avatar{width:90px;height:90px;border-radius:50%;background:#28271e;border:1px solid #d7bd7b;display:flex;align-items:center;justify-content:center;font-size:35px;color:#e2c77f}
+.role{display:inline-block;margin-top:8px;padding:7px 13px;border:1px solid #d7bd7b;border-radius:20px;color:#e2c77f;font-size:10px}
+.panel{margin-top:27px;padding:25px;background:#141711;border:1px solid #393323;border-radius:13px}
+.panel h2{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin:0 0 20px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info{padding:16px;background:#10130f;border:1px solid #302f27;border-radius:8px}
+.info small{display:block;color:#999;font-size:10px;letter-spacing:1px;margin-bottom:9px}
+.info p{margin:0;color:#e5dfd1;font-size:13px;overflow-wrap:anywhere}
+.note{font-size:12px;color:#999;line-height:1.8}
+button{padding:12px 20px;border:0;border-radius:7px;background:#d7bd7b;color:#111;font-weight:bold;cursor:pointer}
+.back{display:inline-block;margin-top:25px;color:#d7bd7b;text-decoration:none;font-size:12px}
+@media(max-width:650px){main{padding:25px 16px}h1{font-size:30px}.info-grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+
+<body>
+<header>
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+</header>
+
+<main>
+<div class="eyebrow">ACCOUNT / PERSONAL INFORMATION</div>
+<h1>My Profile</h1>
+<p class="subtitle">Your personal and academic profile information.</p>
+
+<section class="panel">
+<div class="profile-header">
+<div class="avatar">♙</div>
+<div>
+<h2 id="profileName" style="margin:0;font-family:Georgia,serif;font-weight:normal">Your Name</h2>
+<p class="subtitle" id="profileEmail">your.email@example.com</p>
+<span class="role" id="profileRole">USER ROLE</span>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Personal Information</h2>
+<div class="info-grid">
+<div class="info"><small>FULL NAME</small><p id="name">Not added</p></div>
+<div class="info"><small>EMAIL ADDRESS</small><p id="email">Not added</p></div>
+<div class="info"><small>PHONE NUMBER</small><p id="phone">Not added</p></div>
+<div class="info"><small>DATE OF BIRTH</small><p id="dob">Not added</p></div>
+<div class="info"><small>GENDER</small><p id="gender">Not added</p></div>
+<div class="info"><small>ADDRESS</small><p id="address">Not added</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Academic / Professional Information</h2>
+<div class="info-grid">
+<div class="info"><small>ROLE</small><p id="role">Not added</p></div>
+<div class="info"><small>ROLL NUMBER / EMPLOYEE ID</small><p id="identity">Not added</p></div>
+<div class="info"><small>BRANCH / DEPARTMENT</small><p id="department">Not added</p></div>
+<div class="info"><small>SEMESTER / DESIGNATION</small><p id="level">Not added</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Account Information</h2>
+<p class="note">Your account details, password settings and profile editing options will be connected to the secure account system later. Passwords will never be displayed on this page.</p>
+</section>
+
+<a href="/" class="back">← Back to Home</a>
+</main>
+
+<script>
+/*
+Profile information will be loaded from the database
+after backend integration.
+*/
+</script>
+
+</body>
+</html>

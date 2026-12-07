@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111411;border-right:1px solid #393323;padding:30px 20px;flex-shrink:0}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+.menu-title{color:#b49b62;font-size:10px;letter-spacing:2px;margin:38px 10px 15px}
+.link{display:block;padding:13px 14px;margin:5px 0;color:#c6c5bd;text-decoration:none;border-radius:8px;font-size:13px}
+.link:hover,.link.active{background:#28271e;color:#e2c77f}
+main{flex:1;padding:35px 4%;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:38px;margin:10px 0}
+.subtitle{font-size:13px;color:#999}
+.tag{border:1px solid #d7bd7b;border-radius:25px;padding:10px 17px;color:#e2c77f;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:35px 0}
+.stat,.panel{padding:23px;border:1px solid #393323;background:#141711;border-radius:13px}
+.stat small{font-size:10px;color:#aaa;letter-spacing:1px}
+.stat h2{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:#e2c77f;margin:12px 0 0}
+.panel{margin-top:22px}
+.panel h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.module{display:block;padding:23px;background:#10130f;border:1px solid #393323;border-radius:12px;text-decoration:none;color:white;transition:.2s}
+.module:hover{border-color:#d7bd7b;transform:translateY(-3px)}
+.module .icon{font-size:25px;margin-bottom:13px}
+.module h3{font-family:Georgia,serif;font-size:22px;font-weight:normal;margin:0 0 8px}
+.module p{font-size:11px;color:#999;line-height:1.7}
+.module span{color:#e2c77f;font-size:10px}
+.note{font-size:11px;color:#999;line-height:1.8}
+.footer{margin-top:35px;padding-top:20px;border-top:1px solid #292b26;color:#777;font-size:10px}
+@media(max-width:750px){.layout{display:block}.sidebar{width:100%;padding:18px}.sidebar .menu-title,.sidebar .link{display:none}main{padding:25px 17px}.stats,.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+
+<div class="menu-title">TEACHER PORTAL</div>
+<a href="/templates/teacher_dashboard.html" class="link active">⌂ Dashboard</a>
+<a href="/templates/students.html" class="link">♙ Students</a>
+<a href="/templates/attendance.html" class="link">◷ Mark Attendance</a>
+<a href="/templates/reports.html" class="link">▤ Reports</a>
+
+<div class="menu-title">CAMPUS</div>
+<a href="/templates/timetable.html" class="link">▦ Timetable</a>
+<a href="/templates/leave.html" class="link">✉ Leave Requests</a>
+<a href="/templates/complaints.html" class="link">◉ Complaints</a>
+<a href="/templates/profile.html" class="link">♙ My Profile</a>
+</aside>
+
+<main>
+<header class="top">
+<div>
+<div class="eyebrow">SMARTCAMPUS / FACULTY PORTAL</div>
+<h1>Welcome, Teacher.</h1>
+<p class="subtitle">Your teaching and classroom management space.</p>
+</div>
+<div class="tag">♙ TEACHER</div>
+</header>
+
+<section class="stats">
+<div class="stat">
+<small>ASSIGNED CLASSES</small>
+<h2>--</h2>
+</div>
+<div class="stat">
+<small>TOTAL STUDENTS</small>
+<h2>--</h2>
+</div>
+<div class="stat">
+<small>ATTENDANCE TODAY</small>
+<h2>--</h2>
+</div>
+</section>
+
+<section class="panel">
+<h2>Teaching Centre</h2>
+<div class="grid">
+
+<a href="/templates/attendance.html" class="module">
+<div class="icon">◷</div>
+<h3>Mark Attendance</h3>
+<p>Record and manage attendance for your assigned classes.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+<a href="/templates/students.html" class="module">
+<div class="icon">♙</div>
+<h3>My Students</h3>
+<p>View student details and organise classroom records.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+<a href="/templates/reports.html" class="module">
+<div class="icon">▤</div>
+<h3>Class Reports</h3>
+<p>Review attendance summaries and academic reports.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+<a href="/templates/timetable.html" class="module">
+<div class="icon">▦</div>
+<h3>My Timetable</h3>
+<p>Check your class schedule and teaching periods.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+<a href="/templates/leave.html" class="module">
+<div class="icon">✉</div>
+<h3>Leave Management</h3>
+<p>Submit and review leave applications.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+<a href="/templates/complaints.html" class="module">
+<div class="icon">◉</div>
+<h3>Student Feedback</h3>
+<p>View campus feedback and student concerns.</p>
+<span>OPEN MODULE →</span>
+</a>
+
+</div>
+</section>
+
+<section class="panel">
+<h2>Faculty Notice</h2>
+<p class="note">Your assigned classes, student lists, attendance records and teaching schedule will appear here after database integration.</p>
+</section>
+
+<div class="footer">© 2026 SmartCampus · </div>
+</main>
+</div>
+</body>
+</html>

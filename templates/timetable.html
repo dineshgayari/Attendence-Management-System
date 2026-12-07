@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Timetable | SmartCampus</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#111411;border-bottom:1px solid #393323}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+main{max-width:1250px;margin:auto;padding:35px 5%}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-size:38px;font-weight:normal;margin:12px 0}
+.subtitle{font-size:13px;color:#999}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.tag{border:1px solid #d7bd7b;border-radius:25px;padding:10px 17px;color:#e2c77f;font-size:11px}
+.panel{margin-top:28px;padding:25px;background:#141711;border:1px solid #393323;border-radius:13px}
+.panel h2{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin:0 0 20px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+input,select{background:#10130f;color:#eee;border:1px solid #51462d;padding:13px;border-radius:7px;min-width:160px;outline:none}
+button{padding:12px 18px;border:0;border-radius:7px;background:#d7bd7b;color:#111;font-weight:bold;cursor:pointer}
+button:hover{background:#ead39a}
+.secondary{background:#29291f;color:#e2c77f;border:1px solid #51462d}
+.danger{background:#39201e;color:#f2a39b;border:1px solid #75423d}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:17px 12px;border-bottom:1px solid #302f27;font-size:12px}
+th{color:#d7bd7b;font-size:10px;letter-spacing:1px}
+td{color:#ccc}
+.empty{text-align:center;padding:40px;color:#999}
+.actions{display:flex;gap:8px}
+.actions button{padding:8px 11px;font-size:10px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal-content{background:#141711;border:1px solid #d7bd7b;border-radius:13px;padding:25px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+.modal-content h2{font-family:Georgia,serif;font-weight:normal}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid input,.form-grid select{width:100%;min-width:0}
+.full{grid-column:1/-1}
+.modal-buttons{display:flex;gap:10px;margin-top:20px}
+.note{color:#999;font-size:12px;line-height:1.8}
+.back{display:inline-block;margin-top:25px;color:#d7bd7b;text-decoration:none;font-size:12px}
+@media(max-width:650px){main{padding:25px 16px}h1{font-size:30px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+</header>
+
+<main>
+
+<div class="top">
+<div>
+<div class="eyebrow">ACADEMIC MANAGEMENT / LIVE SCHEDULE</div>
+<h1>Smart Timetable</h1>
+<p class="subtitle">Flexible class scheduling and lecture management.</p>
+</div>
+<div class="tag">DYNAMIC SCHEDULE</div>
+</div>
+
+<section class="panel">
+<h2>Timetable Controls</h2>
+
+<div class="filters">
+<select id="branchFilter">
+<option value="">All Branches</option>
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electrical Engineering</option>
+</select>
+
+<select id="semesterFilter">
+<option value="">All Semesters</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+
+<input type="date" id="dateFilter">
+
+<button onclick="openModal()">+ Add Lecture</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Lecture Schedule</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>DATE</th>
+<th>TIME</th>
+<th>SUBJECT</th>
+<th>TEACHER</th>
+<th>BRANCH</th>
+<th>SEMESTER</th>
+<th>ROOM</th>
+<th>ACTIONS</th>
+</tr>
+</thead>
+
+<tbody id="scheduleBody">
+<tr>
+<td colspan="8" class="empty">
+No lectures added yet.<br><br>
+Use the Add Lecture button to create a timetable.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>Timetable Management</h2>
+<p class="note">
+Teachers and authorised administrators will be able to create, update and remove lectures. Students and parents will be able to view the latest published timetable. Changes will automatically appear on their dashboards after database integration.
+</p>
+</section>
+
+<a href="/" class="back">← Back to Home</a>
+
+</main>
+
+<div class="modal" id="lectureModal">
+<div class="modal-content">
+
+<h2 id="modalTitle">Add New Lecture</h2>
+
+<div class="form-grid">
+
+<input class="full" type="text" id="subject" placeholder="Subject Name">
+
+<input type="text" id="teacher" placeholder="Teacher Name">
+
+<input type="text" id="room" placeholder="Classroom / Room">
+
+<input type="date" id="lectureDate">
+
+<input type="time" id="lectureTime">
+
+<select id="branch">
+<option value="">Select Branch</option>
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electrical Engineering</option>
+</select>
+
+<select id="semester">
+<option value="">Select Semester</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+
+</div>
+
+<div class="modal-buttons">
+<button onclick="saveLecture()">Save Lecture</button>
+<button class="secondary" onclick="closeModal()">Cancel</button>
+</div>
+
+</div>
+</div>
+
+<script>
+let lectures = [];
+let editIndex = -1;
+
+const fields = [
+"subject","teacher","room","lectureDate",
+"lectureTime","branch","semester"
+];
+
+function openModal(index = -1){
+editIndex = index;
+
+document.getElementById("modalTitle").innerText =
+index === -1 ? "Add New Lecture" : "Edit Lecture";
+
+if(index !== -1){
+fields.forEach(field=>{
+document.getElementById(field).value = lectures[index][field];
+});
+}else{
+fields.forEach(field=>{
+document.getElementById(field).value = "";
+});
+}
+
+document.getElementById("lectureModal").style.display = "flex";
+}
+
+function closeModal(){
+document.getElementById("lectureModal").style.display = "none";
+}
+
+function saveLecture(){
+let lecture = {};
+
+for(let field of fields){
+lecture[field] = document.getElementById(field).value.trim();
+}
+
+if(fields.some(field=>!lecture[field])){
+alert("Please fill all lecture details.");
+return;
+}
+
+if(editIndex === -1){
+lectures.push(lecture);
+}else{
+lectures[editIndex] = lecture;
+}
+
+closeModal();
+renderLectures();
+}
+
+function deleteLecture(index){
+if(confirm("Are you sure you want to delete this lecture?")){
+lectures.splice(index,1);
+renderLectures();
+}
+}
+
+function renderLectures(){
+let body = document.getElementById("scheduleBody");
+
+let branch = document.getElementById("branchFilter").value;
+let semester = document.getElementById("semesterFilter").value;
+let date = document.getElementById("dateFilter").value;
+
+let filtered = lectures.map((lecture,index)=>({...lecture,index}))
+.filter(lecture=>
+(!branch || lecture.branch === branch) &&
+(!semester || lecture.semester === semester) &&
+(!date || lecture.lectureDate === date)
+);
+
+if(filtered.length === 0){
+body.innerHTML = `
+<tr>
+<td colspan="8" class="empty">
+No matching lectures found.
+</td>
+</tr>`;
+return;
+}
+
+body.innerHTML = filtered.map(lecture=>`
+<tr>
+<td>${lecture.lectureDate}</td>
+<td>${lecture.lectureTime}</td>
+<td>${escapeHTML(lecture.subject)}</td>
+<td>${escapeHTML(lecture.teacher)}</td>
+<td>${escapeHTML(lecture.branch)}</td>
+<td>${escapeHTML(lecture.semester)}</td>
+<td>${escapeHTML(lecture.room)}</td>
+<td>
+<div class="actions">
+<button class="secondary" onclick="openModal(${lecture.index})">Edit</button>
+<button class="danger" onclick="deleteLecture(${lecture.index})">Delete</button>
+</div>
+</td>
+</tr>
+`).join("");
+}
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+["branchFilter","semesterFilter","dateFilter"].forEach(id=>{
+document.getElementById(id).addEventListener("change",renderLectures);
+});
+</script>
+
+</body>
+</html>

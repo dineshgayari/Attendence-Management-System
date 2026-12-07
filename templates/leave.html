@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave Management | SmartCampus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b0a;color:#f7f5ef;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#111411;border-bottom:1px solid #393323}
+.brand{font-size:20px;letter-spacing:2px;color:white;text-decoration:none;font-weight:bold}
+.brand span{color:#d7bd7b}
+main{max-width:1200px;margin:auto;padding:35px 5%}
+.eyebrow{color:#c4ad76;font-size:10px;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-size:38px;font-weight:normal;margin:12px 0}
+.subtitle{font-size:13px;color:#999}
+.panel{margin-top:27px;padding:25px;background:#141711;border:1px solid #393323;border-radius:13px}
+.panel h2{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.stat{padding:20px;background:#10130f;border:1px solid #393323;border-radius:10px}
+.stat small{color:#aaa;font-size:10px;letter-spacing:1px}
+.stat h2{color:#e2c77f;font-family:Georgia,serif;font-size:30px;font-weight:normal;margin:12px 0 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;color:#c4ad76;font-size:11px;margin-bottom:8px}
+input,select,textarea{width:100%;background:#10130f;color:#eee;border:1px solid #51462d;padding:13px;border-radius:7px;outline:none;font-family:Arial}
+textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+button{padding:12px 20px;border:0;border-radius:7px;background:#d7bd7b;color:#111;font-weight:bold;cursor:pointer}
+button:hover{background:#ead39a}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid #302f27;font-size:12px}
+th{color:#d7bd7b;font-size:10px;letter-spacing:1px}
+td{color:#ccc}
+.status{color:#e2c77f}
+.empty{text-align:center;padding:30px;color:#999}
+.note{font-size:12px;color:#999;line-height:1.8}
+.back{display:inline-block;margin-top:25px;color:#d7bd7b;text-decoration:none;font-size:12px}
+@media(max-width:650px){main{padding:25px 16px}h1{font-size:30px}.stats,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="/" class="brand">SMART<span>CAMPUS</span></a>
+</header>
+
+<main>
+<div class="eyebrow">STUDENT SERVICES / LEAVE PORTAL</div>
+<h1>Leave Management</h1>
+<p class="subtitle">Apply for leave and manage leave requests through one platform.</p>
+
+<section class="stats">
+<div class="stat">
+<small>TOTAL REQUESTS</small>
+<h2 id="total">0</h2>
+</div>
+<div class="stat">
+<small>PENDING REQUESTS</small>
+<h2 id="pending">0</h2>
+</div>
+<div class="stat">
+<small>APPROVED REQUESTS</small>
+<h2 id="approved">0</h2>
+</div>
+</section>
+
+<section class="panel">
+<h2>Submit Leave Application</h2>
+
+<div class="form-grid">
+<div>
+<label>Student Name</label>
+<input type="text" id="studentName" placeholder="Enter student name">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input type="text" id="roll" placeholder="Enter roll number">
+</div>
+
+<div>
+<label>Leave Type</label>
+<select id="leaveType">
+<option value="">Select Leave Type</option>
+<option>Medical Leave</option>
+<option>Personal Leave</option>
+<option>Family Function</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Contact Number</label>
+<input type="tel" id="phone" placeholder="Enter contact number">
+</div>
+
+<div>
+<label>From Date</label>
+<input type="date" id="fromDate">
+</div>
+
+<div>
+<label>To Date</label>
+<input type="date" id="toDate">
+</div>
+
+<div class="full">
+<label>Reason for Leave</label>
+<textarea id="reason" placeholder="Write your reason here..."></textarea>
+</div>
+
+<div class="full">
+<button onclick="submitLeave()">Submit Application →</button>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Leave Applications</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>STUDENT</th>
+<th>ROLL NO.</th>
+<th>LEAVE TYPE</th>
+<th>FROM</th>
+<th>TO</th>
+<th>STATUS</th>
+<th>ACTION</th>
+</tr>
+</thead>
+<tbody id="leaveBody">
+<tr><td colspan="7" class="empty">No leave applications submitted yet.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>Leave Policy</h2>
+<p class="note">All leave applications will be reviewed by the authorised teacher or administrator. Students will be able to check their application status. Approval and rejection controls will be connected to user roles and the database later.</p>
+</section>
+
+<a href="/" class="back">← Back to Home</a>
+</main>
+
+<script>
+let applications = [];
+
+function submitLeave(){
+let data = {
+name:document.getElementById("studentName").value.trim(),
+roll:document.getElementById("roll").value.trim(),
+type:document.getElementById("leaveType").value,
+phone:document.getElementById("phone").value.trim(),
+from:document.getElementById("fromDate").value,
+to:document.getElementById("toDate").value,
+reason:document.getElementById("reason").value.trim(),
+status:"Pending"
+};
+
+if(Object.values(data).some(value=>!value)){
+alert("Please fill all the details.");
+return;
+}
+
+if(data.to < data.from){
+alert("To Date cannot be earlier than From Date.");
+return;
+}
+
+applications.push(data);
+renderApplications();
+
+["studentName","roll","phone","fromDate","toDate","reason"].forEach(id=>{
+document.getElementById(id).value="";
+});
+document.getElementById("leaveType").value="";
+
+alert("Leave application added to this demo page.");
+}
+
+function updateStatus(index,status){
+applications[index].status=status;
+renderApplications();
+}
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
+
+function renderApplications(){
+let body=document.getElementById("leaveBody");
+
+document.getElementById("total").innerText=applications.length;
+document.getElementById("pending").innerText=applications.filter(a=>a.status==="Pending").length;
+document.getElementById("approved").innerText=applications.filter(a=>a.status==="Approved").length;
+
+if(!applications.length){
+body.innerHTML='<tr><td colspan="7" class="empty">No leave applications submitted yet.</td></tr>';
+return;
+}
+
+body.innerHTML=applications.map((a,i)=>`
+<tr>
+<td>${escapeHTML(a.name)}</td>
+<td>${escapeHTML(a.roll)}</td>
+<td>${escapeHTML(a.type)}</td>
+<td>${a.from}</td>
+<td>${a.to}</td>
+<td class="status">${a.status}</td>
+<td>
+${a.status==="Pending"?`
+<button onclick="updateStatus(${i},'Approved')">Approve</button>
+<button onclick="updateStatus(${i},'Rejected')" style="background:#39201e;color:#f2a39b">Reject</button>
+`:"—"}
+</td>
+</tr>
+`).join("");
+}
+</script>
+
+</body>
+</html>
